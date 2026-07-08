@@ -1,52 +1,66 @@
-# ---- Backend .gitignore ----
-
-# Dependency directories
+# Node.js dependencies
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 package-lock.json
 yarn.lock
 
-# Environment files (secrets)
+# Environment files (sensitive)
 .env
 .env.local
 .env.*.local
-.env.production
-.env.staging
+.env.test          # Keep .env.test out of production, but okay to track in repo if needed
+*.env              # Any other .env files
 
-# Data directory – contains products, orders, users, settings, transactions, etc.
-# DO NOT commit this to version control; it's your production database.
-data/
-
-# Logs
+# Logs (Winston and others)
 logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Data storage (JSON files - user generated)
+data/
+!data/.gitkeep      # Keep this file if you want to track the directory
+test-data/          # Test data directory (generated during tests)
+
+# Uploaded media
+public/uploads/
+!public/uploads/.gitkeep
+
 # OS files
 .DS_Store
 Thumbs.db
-
-# IDE files
-.vscode/
-.idea/
 *.swp
 *.swo
-*.swo.*
-*.swn
+*~
 
-# Test coverage
+# IDE / Editor directories
+.vscode/
+.idea/
+*.iml
+*.sublime-*
+
+# Build output (if any)
+dist/
+build/
+out/
+
+# Coverage reports (Jest)
 coverage/
 .nyc_output/
 
 # Temporary files
 *.tmp
 *.temp
-*.bak
 
-# PM2 logs
+# PM2 logs (if not using logs folder)
 .pm2/
 
-# Optional – if you ever generate build artifacts
-dist/
-build/
+# Docker (if you use it)
+docker-compose.override.yml
+
+# Optional: ignore environment-specific configs
+.env.production
+.env.staging

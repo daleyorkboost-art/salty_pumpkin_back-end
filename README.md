@@ -1,30 +1,81 @@
 # Salty Pumpkin Backend
 
-This is the standalone backend API for Salty Pumpkin. It provides:
-- Authentication (JWT, Firebase, OTP)
-- Product & order management
-- Payment processing (Razorpay)
-- Shipment integration (Delhivery)
-- Admin panel APIs
+Production-ready, modular Node.js backend for the Salty Pumpkin e‑commerce platform.
 
-## Deployment on Hostinger / VPS
+## Features
 
-1. Upload the `backend/` folder to your server.
-2. Run `npm install` (only backend dependencies).
-3. Create a `.env` file with all required variables (see `.env.example`).
-4. Set the `CORS_ORIGIN` environment variable to your frontend URL (e.g., `https://www.saltypumpkin.in`).
-5. Start the server: `npm start` (or use PM2 with `ecosystem.config.js`).
+- **Authentication** – JWT, Firebase (ID tokens), Email/Password, OTP via Email (SMTP) and SMS (MSG91)
+- **Product Management** – CRUD operations, bulk import (JSON/CSV/Excel), image uploads
+- **Order Management** – Quotes, order placement, stock management, tracking, cancellation/exchange requests
+- **Payments** – Razorpay integration (order creation, verification, webhooks, refunds)
+- **Shipping** – Delhivery integration (serviceability, rate calculation, shipment creation, tracking sync)
+- **Admin Dashboard** – Settings management, customer view, order overview, analytics
+- **Security** – Helmet, CORS, rate limiting, encrypted secrets, scrypt password hashing, constant‑time comparisons
+- **Persistence** – JSON file storage (with optional MongoDB support via environment variable)
+- **Logging** – Winston with file & console transports
 
-## API Base URL
+## Tech Stack
 
-Your frontend must call this backend at its public URL. Set `VITE_API_BASE_URL` in the frontend build to point to this backend.
+- Node.js (>=18)
+- Express.js
+- Firebase Admin SDK
+- Razorpay API
+- Delhivery API
+- MSG91 API
+- Nodemailer (SMTP)
+- JWT, Joi, Multer, PDFKit, XLSX
 
-## Persistent Data
+## Folder Structure
+salty-pumpkin-backend/
+├── lib/ # Legacy helpers (store, delhivery)
+├── src/
+│ ├── config/ # Configuration modules
+│ ├── controllers/ # Business logic
+│ ├── middleware/ # Express middleware
+│ ├── routes/ # Route definitions
+│ ├── services/ # External API clients
+│ ├── utils/ # Pure helper functions
+│ ├── validators/ # Joi schemas
+│ └── index.js # App entry
+├── public/uploads/ # Uploaded images
+├── data/ # JSON storage
+├── logs/ # Application logs
+├── .env # Environment variables
+├── ecosystem.config.js # PM2 config
+├── package.json
+└── README.md
 
-The `data/` folder (or the path defined by `DATA_DIR`) stores all JSON files. Ensure it is writable and backed up regularly.
 
-## Security
+## Installation
 
-- All secrets must be set via environment variables.
-- `SECRET_ENCRYPTION_KEY` is required to save any sensitive setting (Razorpay secret, SMTP password, etc.) through the admin panel.
-- Use strong, unique secrets for production.
+1. Clone the repository.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and fill in all required values (secrets, credentials).
+4. Ensure `data/` and `logs/` directories are writable.
+5. Start the server:
+   - Development: `npm run dev`
+   - Production: `npm start` (or use PM2: `npm run pm2:start`)
+
+## Configuration
+
+All settings are managed via environment variables and the admin panel (encrypted storage).  
+See `.env.example` for a complete list of variables.
+
+## API Documentation
+
+The API is self-documented via the admin panel. For programmatic access, refer to the route files in `src/routes/` or the source code.
+
+## Deployment
+
+- **Hostinger / VPS**: Upload the backend folder, install dependencies, configure `.env`, and start with PM2.
+- **CORS**: Set `CORS_ORIGIN` to your frontend domain(s).
+- **Persistence**: JSON files are stored in `DATA_DIR`; ensure it is backed up regularly.
+- **Logging**: Logs are written to `LOG_DIR`; rotate them using system tools.
+
+## Testing
+
+Run `npm test` (requires Jest; tests are in `src/tests/`).
+
+## License
+
+ISC

@@ -1,0 +1,128 @@
+[
+  {
+    "_id": "0a8d5d5e-d341-492c-bba5-24541c3d787a",
+    "orderNumber": "SP-20260708-824F81",
+    "user": "4dd01482-c21e-4741-afa1-ecbdeedf7aaf",
+    "items": [
+      {
+        "productId": "SP-001",
+        "slug": "boys-leopard-print-outfit-set",
+        "name": "Boys Leopard Print Outfit Set - Shirt Shorts with Tie Kids",
+        "image": "/uploads/1_1.jpg",
+        "qty": 1,
+        "price": 1299,
+        "size": "",
+        "colour": "",
+        "variantSku": ""
+      }
+    ],
+    "subtotal": 1299,
+    "shippingFee": 0,
+    "codExtraFee": 0,
+    "gst": 0,
+    "total": 1299,
+    "amount": 1299,
+    "shippingAddress": {
+      "name": "Test User",
+      "phone": "9876543210",
+      "line1": "123 Test Street",
+      "city": "Mumbai",
+      "district": "",
+      "state": "Maharashtra",
+      "pincode": "400001",
+      "country": "India"
+    },
+    "paymentMethod": "cod",
+    "status": "confirmed",
+    "paymentStatus": "pending",
+    "createdAt": "2026-07-08T19:45:25.990Z",
+    "serviceabilityStatus": "test_skip",
+    "shipmentStatus": "pending",
+    "courierPartner": "Delhivery",
+    "shipmentError": "Delhivery is not configured."
+  },
+  {
+    "_id": "3a935a6a-d998-4a1c-a658-948be3de1e3b",
+    "orderNumber": "SP-20260708-CBB923",
+    "user": "4dd01482-c21e-4741-afa1-ecbdeedf7aaf",
+    "items": [
+      {
+        "productId": "SP-001",
+        "slug": "boys-leopard-print-outfit-set",
+        "name": "Boys Leopard Print Outfit Set - Shirt Shorts with Tie Kids",
+        "image": "/uploads/1_1.jpg",
+        "qty": 1,
+        "price": 1299,
+        "size": "",
+        "colour": "",
+        "variantSku": ""
+      }
+    ],
+    "subtotal": 1299,
+    "shippingFee": 0,
+    "codExtraFee": 0,
+    "gst": 0,
+    "total": 1299,
+    "amount": 1299,
+    "shippingAddress": {
+      "name": "Test User",
+      "phone": "9876543210",
+      "line1": "123 Test Street",
+      "city": "Mumbai",
+      "district": "",
+      "state": "Maharashtra",
+      "pincode": "400001",
+      "country": "India"
+    },
+    "paymentMethod": "cod",
+    "status": "confirmed",
+    "paymentStatus": "pending",
+    "createdAt": "2026-07-08T19:45:25.966Z",
+    "serviceabilityStatus": "test_skip",
+    "shipmentStatus": "pending",
+    "courierPartner": "Delhivery",
+    "shipmentError": "Delhivery is not configured."
+  },
+  {
+    "_id": "8048e89a-33df-4766-b142-3d574b680c21",
+    "orderNumber": "SP-20260708-1A81EF",
+    "user": "538546b3-bab7-4666-a738-f764a26a14ae",
+    "items": [
+      {
+        "productId": "SP-001",
+        "slug": "boys-leopard-print-outfit-set",
+        "name": "Boys Leopard Print Outfit Set - Shirt Shorts with Tie Kids",
+        "image": "/uploads/1_1.jpg",
+        "qty": 1,
+        "price": 1299,
+        "size": "",
+        "colour": "",
+        "variantSku": ""
+      }
+    ],
+    "subtotal": 1299,
+    "shippingFee": 0,
+    "codExtraFee": 0,
+    "gst": 0,
+    "total": 1299,
+    "amount": 1299,
+    "shippingAddress": {
+      "name": "Test User",
+      "phone": "9876543210",
+      "line1": "123 Test Street",
+      "city": "Mumbai",
+      "district": "",
+      "state": "Maharashtra",
+      "pincode": "400001",
+      "country": "India"
+    },
+    "paymentMethod": "cod",
+    "status": "confirmed",
+    "paymentStatus": "pending",
+    "createdAt": "2026-07-08T19:39:44.522Z",
+    "serviceabilityStatus": "test_skip",
+    "shipmentStatus": "pending",
+    "courierPartner": "Delhivery",
+    "shipmentError": "Delhivery is not configured."
+  }
+]

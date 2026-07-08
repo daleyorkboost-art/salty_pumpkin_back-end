@@ -1,0 +1,12 @@
+[
+  {
+    "id": "d85f7785-ddf9-4872-905f-0632dffa0c76",
+    "email": "test@orders.com",
+    "phone": "",
+    "name": "Test User",
+    "role": "customer",
+    "passwordHash": "scrypt:b430b833126f21dcc6f1075f4e3b2879:43ad8e4d02d6c02800b1c6c6d7ce1c8d7f3041203620d4628f3e2847192034365ead72ef86b1ab609ec297ec521962627fc026f7efff934f79eb8f16e5dd8d3b",
+    "addresses": [],
+    "createdAt": "2026-07-08T19:17:43.300Z"
+  }
+]
