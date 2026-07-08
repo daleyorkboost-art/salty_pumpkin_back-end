@@ -3536,28 +3536,14 @@ app.put("/api/admin/refunds/:id", (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Static SPA + fallbacks
+// API-only mode – no static file serving
 // ---------------------------------------------------------------------------
-const clientDistPath = path.join(__dirname, "public");
-
-app.use(
-  express.static(clientDistPath, {
-    setHeaders(res, filePath) {
-      if (filePath.endsWith("index.html")) {
-        res.setHeader("Cache-Control", "no-cache");
-      } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
-        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
-      }
-    },
-  })
-);
-
 app.use("/api", (req, res) => {
   res.status(404).json({ success: false, message: "API route not found" });
 });
 
 app.use((req, res) => {
-  res.sendFile(path.join(clientDistPath, "index.html"));
+  res.status(404).json({ success: false, message: "API endpoint not found" });
 });
 
 // Error handler (must be last, 4 args).
